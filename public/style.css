@@ -372,3 +372,4 @@ tr.row-external:hover td { background: #e2f5f2; }
 .closure-form label { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
 .closure-form input[type=date] { padding: 8px 10px; border: 1px solid #d6d1c5; border-radius: 9px; font: inherit; }
 .closure-now { background: #fdecea; color: #b3261e; }
+.soon-banner { background: #fff6e0; border-color: #f0d48a; color: #6b4a00; font-weight: 600; }

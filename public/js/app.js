@@ -171,6 +171,14 @@ function render(html, title) {
   }
   const closedToday = closureOn(todayIso());
   if (closedToday) f = `<div class="flash closed-banner">🚫 ${esc(closedText(closedToday))}</div>` + f;
+  else {
+    // indisponibilità in arrivo (entro 30 giorni): avviso anticipato
+    const today = todayIso();
+    const d = new Date(`${today}T12:00:00`); d.setDate(d.getDate() + 30);
+    const limit = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const next = closures.filter((c) => c && c.from > today && c.from <= limit).sort((x, y) => x.from.localeCompare(y.from))[0];
+    if (next) f = `<div class="flash soon-banner">⚠️ ${esc(t("closed_soon_msg", { from: itDate(next.from), to: itDate(next.to) }))}</div>` + f;
+  }
   document.getElementById("main").innerHTML = f + html;
 }
 
@@ -786,6 +794,20 @@ function viewNew(_, __, f, errors = {}, edit = null) {
   document.getElementById("swap").onclick = () => swapPickupAndDestination(document.getElementById("ship"));
   loadRecentRecipients(document.getElementById("ship"));
   if (byAdmin && !edit) loadClientDirectory(document.getElementById("ship"));
+  if (!byAdmin) {
+    // data di ritiro in un periodo di indisponibilità: errore subito, prima dell'invio
+    const pd = document.getElementById("pickup_date");
+    const checkPickup = () => {
+      const box = pd.closest(".field");
+      box.querySelectorAll(".error, .hint").forEach((el) => el.remove());
+      const pc = pd.value && closureOn(pd.value);
+      box.classList.toggle("has-error", !!pc);
+      if (pc) box.insertAdjacentHTML("beforeend", `<div class="error">${esc(t("closed_pickup_err", { from: itDate(pc.from), to: itDate(pc.to) }))}</div>`);
+    };
+    pd.addEventListener("change", checkPickup);
+    pd.addEventListener("input", checkPickup);
+    if (pd.value && closureOn(pd.value)) checkPickup();
+  }
   document.getElementById("ship").onsubmit = async (e) => {
     e.preventDefault();
     const d = formData(e.target);
