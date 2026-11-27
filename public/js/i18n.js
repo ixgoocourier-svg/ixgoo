@@ -298,7 +298,19 @@ export const TR = {
   "rep_csv": "⬇ Λήψη CSV",
   "rep_hint": "Κάθε παραγγελία μετρά στην περίοδο όπου έγινε το συμβάν: λήψη, επιβεβαίωση, παραλαβή, παράδοση.",
   "rep_no_orders": "Καμία παραγγελία σε αυτή την περίοδο.",
-  "total": "Σύνολο"
+  "total": "Σύνολο",
+  "closed_msg": "Λυπούμαστε για την ταλαιπωρία, η υπηρεσία δεν είναι διαθέσιμη από {from} έως {to}.",
+  "closed_pickup_err": "Σε αυτή την ημερομηνία η υπηρεσία δεν είναι διαθέσιμη (από {from} έως {to}).",
+  "settings_title": "⚙️ Ρυθμίσεις",
+  "closures_title": "Μη διαθεσιμότητα υπηρεσίας",
+  "closures_hint": "Τις ημέρες αυτές οι πελάτες δεν μπορούν να κάνουν παραγγελίες και βλέπουν μήνυμα. Οι διαχειριστές μπορούν να καταχωρίζουν παραγγελίες.",
+  "closure_add": "+ Προσθήκη",
+  "closure_none": "Δεν έχει οριστεί περίοδος μη διαθεσιμότητας.",
+  "closure_remove": "Αφαίρεση",
+  "closure_past": "έληξε",
+  "closure_now": "σε ισχύ",
+  "err_closure_dates": "Η τελική ημερομηνία πρέπει να είναι ίδια ή μεταγενέστερη της αρχικής.",
+  "flash_closures_saved": "Οι περίοδοι μη διαθεσιμότητας αποθηκεύτηκαν."
  },
  "en": {
   "app_title": "Shipment booking",
@@ -595,7 +607,19 @@ export const TR = {
   "rep_csv": "⬇ Download CSV",
   "rep_hint": "Each order counts in the period when the event happened: received, accepted, picked up, delivered.",
   "rep_no_orders": "No orders in this period.",
-  "total": "Total"
+  "total": "Total",
+  "closed_msg": "We apologise for the inconvenience, the service is not available from {from} to {to}.",
+  "closed_pickup_err": "The service is not available on that date (from {from} to {to}).",
+  "settings_title": "⚙️ Settings",
+  "closures_title": "Service unavailability",
+  "closures_hint": "On these days customers cannot place orders and see a notice. Administrators can still enter orders.",
+  "closure_add": "+ Add",
+  "closure_none": "No unavailability set.",
+  "closure_remove": "Remove",
+  "closure_past": "past",
+  "closure_now": "in effect",
+  "err_closure_dates": "The end date must be the same as or after the start date.",
+  "flash_closures_saved": "Unavailability saved."
  },
  "it": {
   "app_title": "Prenotazione spedizioni",
@@ -892,7 +916,19 @@ export const TR = {
   "rep_csv": "⬇ Scarica CSV",
   "rep_hint": "Ogni ordine conta nel periodo in cui è avvenuto l'evento: ricevuto, accettato, ritirato, consegnato.",
   "rep_no_orders": "Nessun ordine in questo periodo.",
-  "total": "Totale"
+  "total": "Totale",
+  "closed_msg": "Ci dispiace per il disagio, il servizio non è disponibile dal {from} al {to}.",
+  "closed_pickup_err": "In quella data il servizio non è disponibile (dal {from} al {to}).",
+  "settings_title": "⚙️ Impostazioni",
+  "closures_title": "Indisponibilità del servizio",
+  "closures_hint": "In questi giorni i clienti non possono fare ordini e vedono un avviso. Gli admin possono comunque inserire ordini.",
+  "closure_add": "+ Aggiungi",
+  "closure_none": "Nessuna indisponibilità impostata.",
+  "closure_remove": "Rimuovi",
+  "closure_past": "passata",
+  "closure_now": "in corso",
+  "err_closure_dates": "La data finale deve essere uguale o successiva a quella iniziale.",
+  "flash_closures_saved": "Indisponibilità salvate."
  },
  "fr": {
   "app_title": "Réservation d'envois",
@@ -1189,7 +1225,19 @@ export const TR = {
   "rep_csv": "⬇ Télécharger CSV",
   "rep_hint": "Chaque commande compte dans la période où l'événement a eu lieu : reçue, acceptée, enlevée, livrée.",
   "rep_no_orders": "Aucune commande sur cette période.",
-  "total": "Total"
+  "total": "Total",
+  "closed_msg": "Nous sommes désolés pour la gêne occasionnée, le service n'est pas disponible du {from} au {to}.",
+  "closed_pickup_err": "Le service n'est pas disponible à cette date (du {from} au {to}).",
+  "settings_title": "⚙️ Paramètres",
+  "closures_title": "Indisponibilité du service",
+  "closures_hint": "Ces jours-là, les clients ne peuvent pas passer commande et voient un avis. Les administrateurs peuvent toujours saisir des commandes.",
+  "closure_add": "+ Ajouter",
+  "closure_none": "Aucune indisponibilité définie.",
+  "closure_remove": "Supprimer",
+  "closure_past": "passée",
+  "closure_now": "en cours",
+  "err_closure_dates": "La date de fin doit être égale ou postérieure à la date de début.",
+  "flash_closures_saved": "Indisponibilités enregistrées."
  },
  "he": {
   "app_title": "הזמנת משלוחים",
@@ -1486,7 +1534,19 @@ export const TR = {
   "rep_csv": "⬇ הורדת CSV",
   "rep_hint": "כל הזמנה נספרת בתקופה שבה התרחש האירוע: התקבלה, אושרה, נאספה, נמסרה.",
   "rep_no_orders": "אין הזמנות בתקופה זו.",
-  "total": "סה״כ"
+  "total": "סה״כ",
+  "closed_msg": "אנו מתנצלים על אי הנוחות, השירות אינו זמין מ-{from} עד {to}.",
+  "closed_pickup_err": "השירות אינו זמין בתאריך זה (מ-{from} עד {to}).",
+  "settings_title": "⚙️ הגדרות",
+  "closures_title": "אי-זמינות השירות",
+  "closures_hint": "בימים אלה לקוחות אינם יכולים להזמין ורואים הודעה. מנהלים עדיין יכולים להזין הזמנות.",
+  "closure_add": "+ הוספה",
+  "closure_none": "לא הוגדרה אי-זמינות.",
+  "closure_remove": "הסרה",
+  "closure_past": "הסתיים",
+  "closure_now": "בתוקף",
+  "err_closure_dates": "תאריך הסיום חייב להיות זהה לתאריך ההתחלה או מאוחר ממנו.",
+  "flash_closures_saved": "אי-הזמינות נשמרה."
  },
  "es": {
   "app_title": "Reserva de envíos",
@@ -1783,7 +1843,19 @@ export const TR = {
   "rep_csv": "⬇ Descargar CSV",
   "rep_hint": "Cada pedido cuenta en el periodo en que ocurrió el evento: recibido, aceptado, recogido, entregado.",
   "rep_no_orders": "No hay pedidos en este periodo.",
-  "total": "Total"
+  "total": "Total",
+  "closed_msg": "Lamentamos las molestias, el servicio no está disponible del {from} al {to}.",
+  "closed_pickup_err": "El servicio no está disponible en esa fecha (del {from} al {to}).",
+  "settings_title": "⚙️ Ajustes",
+  "closures_title": "Indisponibilidad del servicio",
+  "closures_hint": "Esos días los clientes no pueden hacer pedidos y ven un aviso. Los administradores pueden seguir introduciendo pedidos.",
+  "closure_add": "+ Añadir",
+  "closure_none": "No hay indisponibilidades.",
+  "closure_remove": "Quitar",
+  "closure_past": "pasada",
+  "closure_now": "en curso",
+  "err_closure_dates": "La fecha final debe ser igual o posterior a la inicial.",
+  "flash_closures_saved": "Indisponibilidades guardadas."
  },
  "de": {
   "app_title": "Sendungsbuchung",
@@ -2080,7 +2152,19 @@ export const TR = {
   "rep_csv": "⬇ CSV herunterladen",
   "rep_hint": "Jeder Auftrag zählt in dem Zeitraum, in dem das Ereignis stattfand: eingegangen, angenommen, abgeholt, zugestellt.",
   "rep_no_orders": "Keine Aufträge in diesem Zeitraum.",
-  "total": "Gesamt"
+  "total": "Gesamt",
+  "closed_msg": "Wir bitten um Entschuldigung, der Service ist vom {from} bis {to} nicht verfügbar.",
+  "closed_pickup_err": "An diesem Datum ist der Service nicht verfügbar (vom {from} bis {to}).",
+  "settings_title": "⚙️ Einstellungen",
+  "closures_title": "Nichtverfügbarkeit des Services",
+  "closures_hint": "An diesen Tagen können Kunden keine Aufträge erteilen und sehen einen Hinweis. Admins können weiterhin Aufträge erfassen.",
+  "closure_add": "+ Hinzufügen",
+  "closure_none": "Keine Nichtverfügbarkeit festgelegt.",
+  "closure_remove": "Entfernen",
+  "closure_past": "vergangen",
+  "closure_now": "aktiv",
+  "err_closure_dates": "Das Enddatum muss gleich oder nach dem Startdatum sein.",
+  "flash_closures_saved": "Nichtverfügbarkeit gespeichert."
  },
  "ru": {
   "app_title": "Бронирование отправлений",
@@ -2377,7 +2461,19 @@ export const TR = {
   "rep_csv": "⬇ Скачать CSV",
   "rep_hint": "Каждый заказ учитывается в периоде, когда произошло событие: получен, принят, забран, доставлен.",
   "rep_no_orders": "Нет заказов за этот период.",
-  "total": "Итого"
+  "total": "Итого",
+  "closed_msg": "Приносим извинения за неудобства, сервис недоступен с {from} по {to}.",
+  "closed_pickup_err": "В эту дату сервис недоступен (с {from} по {to}).",
+  "settings_title": "⚙️ Настройки",
+  "closures_title": "Недоступность сервиса",
+  "closures_hint": "В эти дни клиенты не могут оформлять заказы и видят уведомление. Администраторы по-прежнему могут вносить заказы.",
+  "closure_add": "+ Добавить",
+  "closure_none": "Периоды недоступности не заданы.",
+  "closure_remove": "Удалить",
+  "closure_past": "прошла",
+  "closure_now": "действует",
+  "err_closure_dates": "Дата окончания должна совпадать с датой начала или быть позже.",
+  "flash_closures_saved": "Периоды недоступности сохранены."
  },
  "zh": {
   "app_title": "快递预约",
@@ -2674,6 +2770,18 @@ export const TR = {
   "rep_csv": "⬇ 下载 CSV",
   "rep_hint": "每个订单计入事件发生的期间：收到、接受、取件、送达。",
   "rep_no_orders": "此期间没有订单。",
-  "total": "合计"
+  "total": "合计",
+  "closed_msg": "很抱歉给您带来不便，{from} 至 {to} 期间暂停服务。",
+  "closed_pickup_err": "该日期暂停服务（{from} 至 {to}）。",
+  "settings_title": "⚙️ 设置",
+  "closures_title": "停止服务时段",
+  "closures_hint": "在这些日期客户无法下单并会看到提示，管理员仍可录入订单。",
+  "closure_add": "+ 添加",
+  "closure_none": "未设置停止服务时段。",
+  "closure_remove": "移除",
+  "closure_past": "已过",
+  "closure_now": "进行中",
+  "err_closure_dates": "结束日期必须等于或晚于开始日期。",
+  "flash_closures_saved": "已保存停止服务时段。"
  }
 };

@@ -360,3 +360,15 @@ tr.row-external:hover td { background: #e2f5f2; }
 .rep-table td.num, .rep-table th.num { text-align: end; font-variant-numeric: tabular-nums; }
 .rep-table td.zero { color: #c3beb3; }
 .rep-table tfoot th { border-top: 2px solid var(--ink); color: var(--ink); font-size: .9rem; }
+
+/* indisponibilità del servizio */
+.closed-banner { background: #fdecea; border-color: #f0b4ad; color: #7d1a14; font-weight: 600; }
+.closure-list { list-style: none; padding: 0; margin: 0 0 14px; }
+.closure-list li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.closure-list li span:first-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.closure-list li .cl-del { margin-inline-start: auto; }
+.closure-list li.past { opacity: .55; }
+.closure-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.closure-form label { display: flex; align-items: center; gap: 6px; font-size: .9rem; }
+.closure-form input[type=date] { padding: 8px 10px; border: 1px solid #d6d1c5; border-radius: 9px; font: inherit; }
+.closure-now { background: #fdecea; color: #b3261e; }

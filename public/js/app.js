@@ -24,6 +24,18 @@ const STATUS = ["in_attesa", "confermata", "ritirata", "consegnata", "annullata"
 // spedizioni create dai test automatici (campo is_test): ignorate ovunque nell'app
 const sentMillis = (s) => (s.sent_at && typeof s.sent_at.toMillis === "function" ? s.sent_at.toMillis()
   : Date.parse((s.created_at || "").replace(" ", "T")) || 0);
+// Indisponibilità del servizio: un solo documento settings/closures {periods: [{from, to}]} (date AAAA-MM-GG).
+// Letto una volta all'avvio e di nuovo prima di inviare un ordine: nessun ascolto continuo (quota gratuita).
+let closures = [];
+async function loadClosures() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "closures"));
+    closures = snap.exists() && Array.isArray(snap.data().periods) ? snap.data().periods : [];
+  } catch (e) { /* senza connessione restano quelle già note */ }
+  return closures;
+}
+const closureOn = (dayIso) => closures.find((c) => c && c.from <= dayIso && dayIso <= c.to) || null;
+const closedText = (c) => t("closed_msg", { from: itDate(c.from), to: itDate(c.to) });
 const realDocs = (snap) => snap.docs.map((d) => d.data()).filter((s) => !s.is_test);
 const hasLabel = (s) => ["confermata", "ritirata", "consegnata"].includes(s.status);
 // questi indirizzi diventano admin alla registrazione (stessa lista in firestore.rules)
@@ -157,6 +169,8 @@ function render(html, title) {
     f = `<div class="flash flash-${pendingFlash.cat}">${esc(pendingFlash.msg)}</div>`;
     pendingFlash = null;
   }
+  const closedToday = closureOn(todayIso());
+  if (closedToday) f = `<div class="flash closed-banner">🚫 ${esc(closedText(closedToday))}</div>` + f;
   document.getElementById("main").innerHTML = f + html;
 }
 
@@ -297,6 +311,8 @@ function route() {
 }
 
 window.addEventListener("hashchange", route);
+// le indisponibilità servono già alla prima pagina (anche a chi non ha fatto l'accesso)
+loadClosures().then(() => { if (state.ready && !document.querySelector("#main form")) route(); });
 
 // Avviso informativo sui cookie: l'app usa solo archiviazione tecnica necessaria, quindi non serve
 // un consenso; l'avviso si chiude con OK e non ricompare.
@@ -720,6 +736,11 @@ function viewNew(_, __, f, errors = {}, edit = null) {
   const u = state.profile;
   // l'admin inserisce ordini per clienti non registrati: modulo vuoto, email facoltativa
   const byAdmin = role() === "admin";
+  if (!byAdmin && !edit && closureOn(todayIso())) {
+    render(`<div class="medium"><h1>${esc(t("new_shipment_title"))}</h1>
+      <a class="btn btn-primary" href="#/area-cliente">${esc(t("nav_my_shipments"))}</a></div>`, t("nav_new_shipment"));
+    return;
+  }
   f = f || (byAdmin ? { tipo: "pacco", colli: "1", pickup_date: todayIso() } : {
     mitt_ragione_sociale: u.ragione_sociale || "", mitt_nome: u.nome || "", mitt_cognome: u.cognome || "",
     mitt_telefono: u.telefono || "", mitt_email: u.email, pickup_indirizzo: u.indirizzo || "",
@@ -776,6 +797,13 @@ function viewNew(_, __, f, errors = {}, edit = null) {
     const colli = parseInt(d.colli || "1", 10);
     if (!(colli >= 1 && colli <= 99)) err.colli = t("err_parcels");
     if (!edit && d.pickup_date && d.pickup_time && `${d.pickup_date} ${d.pickup_time}` < nowStr().slice(0, 16)) err.pickup_date = t("err_pickup_past");
+    if (!byAdmin) {
+      // controllo aggiornato al momento dell'invio: il modulo può essere stato aperto prima della chiusura
+      await loadClosures();
+      if (!edit && closureOn(todayIso())) return viewNew();
+      const pc = d.pickup_date && closureOn(d.pickup_date);
+      if (pc) err.pickup_date = t("closed_pickup_err", { from: itDate(pc.from), to: itDate(pc.to) });
+    }
     if (Object.keys(err).length) { viewNew(null, null, d, err, edit); window.scrollTo(0, 0); return; }
     busy(e.target, true);
     const data = {};
@@ -1350,6 +1378,46 @@ async function markPickedUp(code, button) {
 
 // ------------------------------------------------------------------ profilo
 
+// Indisponibilità del servizio (admin): elenco dei periodi, aggiunta e rimozione
+function mountClosures(error = "") {
+  const box = document.getElementById("closures");
+  if (!box) return;
+  const today = todayIso();
+  const list = [...closures].sort((a, b) => a.from.localeCompare(b.from));
+  box.innerHTML = `${list.length ? `<ul class="closure-list">${list.map((c, i) => `<li class="${c.to < today ? "past" : ""}">
+      <span>${itDate(c.from)} → ${itDate(c.to)}</span>
+      ${c.from <= today && today <= c.to ? `<span class="badge closure-now">${esc(t("closure_now"))}</span>`
+        : c.to < today ? `<span class="small muted">${esc(t("closure_past"))}</span>` : ""}
+      <button class="btn btn-ghost small cl-del" type="button" data-i="${i}">${esc(t("closure_remove"))}</button></li>`).join("")}</ul>`
+      : `<p class="muted">${esc(t("closure_none"))}</p>`}
+    <form id="cl-add" class="closure-form">
+      <label>${esc(t("date_from"))} <input type="date" name="from" required></label>
+      <label>${esc(t("date_to"))} <input type="date" name="to"></label>
+      <button class="btn btn-primary small" type="submit">${esc(t("closure_add"))}</button></form>
+    ${error ? `<div class="error">${esc(error)}</div>` : ""}`;
+  const save = async (periods) => {
+    try {
+      await setDoc(doc(db, "settings", "closures"), { periods, updated_at: nowStr(), updated_by: state.user.uid });
+      closures = periods;
+      flash(t("flash_closures_saved"));
+      route();
+    } catch (ex) {
+      console.error(ex);
+      mountClosures(t("err_generic"));
+    }
+  };
+  box.querySelectorAll(".cl-del").forEach((b) => {
+    b.onclick = () => save(list.filter((_, j) => j !== Number(b.dataset.i)));
+  });
+  document.getElementById("cl-add").onsubmit = (e) => {
+    e.preventDefault();
+    const v = formData(e.target);
+    const to = v.to || v.from;
+    if (!v.from || to < v.from) return mountClosures(t("err_closure_dates"));
+    save([...list, { from: v.from, to }]);
+  };
+}
+
 // ------------------------------------------------------------------ report attività (admin, nel Profilo)
 // Conta gli eventi nel periodo in cui sono avvenuti: ricevuto (invio), accettato (conferma), ritirato,
 // consegnato, annullato. Periodi: giorno, settimana (da lunedì), mese, 3 mesi, anno; ← → per spostarsi.
@@ -1475,7 +1543,9 @@ function viewProfile(_, __, f, errors = {}) {
   const u = state.profile;
   f = f || { ...u };
   render(`<div class="medium"><h1>${esc(t("nav_profile"))}</h1><p class="muted">${esc(state.user.email)} · ${esc(t("role_" + u.role))}</p>
-    ${u.role === "admin" ? `<section class="card report"><h2>${esc(t("rep_title"))}</h2><div id="report"><div class="empty">${esc(t("loading"))}</div></div></section>` : ""}
+    ${u.role === "admin" ? `<section class="card report"><h2>${esc(t("rep_title"))}</h2><div id="report"><div class="empty">${esc(t("loading"))}</div></div></section>
+    <section class="card"><h2>${esc(t("settings_title"))}</h2><h3>${esc(t("closures_title"))}</h3>
+      <p class="small muted">${esc(t("closures_hint"))}</p><div id="closures"><div class="empty">${esc(t("loading"))}</div></div></section>` : ""}
     <form class="card" id="prof" novalidate><h2>${esc(t("my_data"))}</h2><div class="grid">${profileGrid(f, errors, false)}</div><p></p>
     <button class="btn btn-primary" type="submit">${esc(t("save"))}</button></form>
     <form class="card" id="pwd"><h2>${esc(t("change_password"))}</h2><div class="grid">
@@ -1492,6 +1562,7 @@ function viewProfile(_, __, f, errors = {}) {
   document.getElementById("export").onclick = exportMyData;
   if (u.role === "admin") {
     getDocs(collection(db, "shipments")).then((snap) => mountReport(realDocs(snap))).catch(() => {});
+    loadClosures().then(() => mountClosures());
   }
   document.getElementById("delacc").onsubmit = async (e) => {
     e.preventDefault();
